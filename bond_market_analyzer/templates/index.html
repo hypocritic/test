@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>债券市场周报分析系统</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>债券市场周报分析系统</h1>
+            <div class="date-display">
+                <span id="current-date"></span>
+            </div>
+        </header>
+
+        <div class="dashboard">
+            <div class="panel">
+                <h2>中国国债运行情况</h2>
+                <div class="chart-container">
+                    <canvas id="treasuryChart"></canvas>
+                </div>
+                <div class="time-filters">
+                    <button class="time-btn active" data-period="week">本周</button>
+                    <button class="time-btn" data-period="month">月度</button>
+                    <button class="time-btn" data-period="year">年度</button>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>银行间市场流动性情况</h2>
+                <div class="chart-container">
+                    <canvas id="interbankChart"></canvas>
+                </div>
+                <div class="time-filters">
+                    <button class="time-btn active" data-period="week">本周</button>
+                    <button class="time-btn" data-period="month">月度</button>
+                    <button class="time-btn" data-period="year">年度</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="analysis-section">
+            <h2>本周市场分析总结</h2>
+            <div class="analysis-content" id="analysisContent">
+                <p>正在加载分析数据...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
